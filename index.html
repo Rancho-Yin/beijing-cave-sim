@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>京华 · 天境 | 顶级视效导演级六面 LED 空间数字孪生仿真系统 (Director's Cut)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <!-- Top Bar -->
+  <header class="hud-top">
+    <div class="brand">
+      <div class="brand-badge">DIRECTOR'S CUT</div>
+      <div class="brand-title">
+        <h1>京华 · 天境 <span class="en">5 SPATIAL DIMENSIONS · REALISTIC CLIENT PREVIEW</span></h1>
+        <p class="specs">13.80m × 10.80m × 9.79m ｜ 3,850 箱 P1.25 ｜ 五大空间维度叙事 ｜ 写实观展人群 + 实时 LED 环境边缘光与地屏倒影</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="segmented" id="camPresetGroup" title="一键切换顶级视效导演审片机位">
+        <button class="seg-btn active" data-cam="hero">🎬 广角大片位</button>
+        <button class="seg-btn" data-cam="zenith">⬆️ 仰望苍穹</button>
+        <button class="seg-btn" data-cam="abyss">⬇️ 悬空地屏</button>
+        <button class="seg-btn" data-cam="cutaway">🧊 导演剖面</button>
+        <button class="seg-btn" data-cam="unfolded">🗺️ 六面展开</button>
+      </div>
+      <button class="icon-btn" id="btnAutoPlay" title="自动巡演五大空间维度">▶ 导演巡演</button>
+      <button class="icon-btn" id="btnTogglePanel" title="展开/收起视效导演解读">视效导演解读</button>
+    </div>
+  </header>
+
+  <!-- Left Floating Telemetry & Engineering Toggles -->
+  <aside class="hud-left">
+    <div class="panel-card">
+      <div class="card-title">现实效果与工程仿真</div>
+      <label class="toggle-row">
+        <span>箱体网格 (600×337.5mm)</span>
+        <input type="checkbox" id="chkCabinetGrid" />
+      </label>
+      <label class="toggle-row">
+        <span>12条空间棱线参考</span>
+        <input type="checkbox" id="chkEdges" />
+      </label>
+      <label class="toggle-row">
+        <span>3D 体积粒子 (雪/金尘/云雾)</span>
+        <input type="checkbox" id="chkParticles" checked />
+      </label>
+      <label class="toggle-row">
+        <span>地屏倒影与接触阴影</span>
+        <input type="checkbox" id="chkReflections" checked />
+      </label>
+      <label class="toggle-row">
+        <span>地屏实时交互光效</span>
+        <input type="checkbox" id="chkInteract" checked />
+      </label>
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>写实观展人群 (1:1 比例)</span>
+          <strong id="lblCrowd">10 组</strong>
+        </div>
+        <input type="range" id="rngCrowd" min="0" max="22" step="1" value="10" />
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>暗调曝光 / 防互反光</span>
+          <strong id="lblExposure">1.05×</strong>
+        </div>
+        <input type="range" id="rngExposure" min="0.55" max="1.45" step="0.05" value="1.05" />
+      </div>
+    </div>
+
+    <div class="panel-card compact-stats">
+      <div class="card-title">六面实时播控指标</div>
+      <div class="stat-line"><span>长墙×2 (23×29)</span><code>11,040×7,830</code></div>
+      <div class="stat-line"><span>短墙×2 (18×29)</span><code>8,640×7,830</code></div>
+      <div class="stat-line"><span>顶/地×2 (23×32)</span><code>11,040×8,640</code></div>
+      <div class="stat-line highlight"><span>1/2 逻辑管线</span><code>16×4K @ <span id="fpsVal">60</span>fps</code></div>
+    </div>
+  </aside>
+
+  <!-- Right Panel: World-Class VFX Director & SOTA Critique -->
+  <aside class="hud-right" id="expertPanel">
+    <div class="panel-card expert-card">
+      <div class="expert-header">
+        <span class="act-tag" id="actTag">维度一 · 宏观仰视</span>
+        <h2 id="actTitle">紫禁藻井 · 9.79m 苍穹神圣感</h2>
+      </div>
+      <div class="expert-tabs" id="expertTabs">
+        <button class="etab active" data-role="director">视效导演</button>
+        <button class="etab" data-role="aesthetic">光影审美</button>
+        <button class="etab" data-role="content">前沿工具</button>
+        <button class="etab" data-role="tech">现场落地</button>
+      </div>
+      <div class="expert-body" id="expertBody"></div>
+    </div>
+  </aside>
+
+  <!-- Bottom 5 Spatial Dimensions Switcher -->
+  <footer class="hud-bottom">
+    <div class="acts-bar" id="actsBar">
+      <button class="act-btn active" data-act="0">
+        <span class="num">维度 01 · 宏观仰视</span>
+        <span class="name">紫禁藻井穹宇</span>
+        <span class="sub">9.79m 崇高尺度</span>
+      </button>
+      <button class="act-btn" data-act="1">
+        <span class="num">维度 02 · 悬空云渊</span>
+        <span class="name">万里长城破晓</span>
+        <span class="sub">149㎡ 抽空地板</span>
+      </button>
+      <button class="act-btn" data-act="2">
+        <span class="num">维度 03 · 微观围合</span>
+        <span class="name">故宫暗夜初雪</span>
+        <span class="sub">3D雪幕&amp;扫雪互动</span>
+      </button>
+      <button class="act-btn" data-act="3">
+        <span class="num">维度 04 · 时空折叠</span>
+        <span class="name">长安街 &amp; CBD</span>
+        <span class="sub">云端光轨闭环</span>
+      </button>
+      <button class="act-btn" data-act="4">
+        <span class="num">维度 05 · 无界消融</span>
+        <span class="name">东方粒子宇宙</span>
+        <span class="sub">Refik Anadol×千里江山</span>
+      </button>
+    </div>
+    <div class="controls-hint" id="controlsHint">
+      一键切换上方「导演机位」直接向客户展示成品效果 ｜ 拖拽 360° 环视 ｜ WASD 漫游 ｜ 鼠标滑过地屏触发互动
+    </div>
+  </footer>
+
+  <script src="shaders.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
